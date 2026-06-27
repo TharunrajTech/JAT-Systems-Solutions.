@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JAT Systems & Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#0F172A;background:#fff;overflow-x:hidden}
+:root{--navy:#0A1628;--blue:#1A3A6B;--accent:#2563EB;--bright:#3B82F6;--light:#EFF6FF;--text:#0F172A;--muted:#475569;--border:#E2E8F0;--white:#ffffff}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;background:#2563EB;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:#fff}
+.logo-text{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:#fff;line-height:1.2}
+.logo-sub{font-size:9px;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:13px;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:#60A5FA}
+.nav-cta{background:#2563EB;color:#fff !important;padding:7px 16px;border-radius:6px;font-size:12px !important;font-weight:600 !important;text-decoration:none;transition:background 0.2s !important}
+.nav-cta:hover{background:#1d4ed8 !important}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:rgba(255,255,255,0.8);margin:5px 0;border-radius:2px;transition:all 0.3s}
+.mobile-menu{display:none;flex-direction:column;gap:0;background:rgba(10,22,40,0.99);border-top:1px solid rgba(255,255,255,0.08);padding:8px 0}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-weight:500;padding:12px 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);transition:color 0.2s}
+.mobile-menu a:hover{color:#60A5FA;background:rgba(255,255,255,0.04)}
+.mobile-menu .m-cta{color:#fff !important;font-weight:600;border-bottom:none;margin:8px 1.5rem;background:#2563EB;border-radius:8px;text-align:center;padding:12px;border:none}
+.hero{background:var(--navy);padding:70px 1.5rem 64px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(37,99,235,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,0.06) 1px,transparent 1px);background-size:48px 48px}
+.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,0.2) 0%,transparent 70%);top:-150px;right:-150px;pointer-events:none}
+.hero-content{position:relative;max-width:680px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,0.15);border:1px solid rgba(37,99,235,0.3);color:#93C5FD;font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;margin-bottom:22px;letter-spacing:0.5px;text-transform:uppercase}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#60A5FA;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,5vw,52px);color:#fff;line-height:1.12;margin-bottom:18px;letter-spacing:-1px}
+.hero h1 span{color:#60A5FA}
+.hero-desc{font-size:16px;color:rgba(255,255,255,0.62);line-height:1.7;max-width:540px;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+.btn-primary{background:#2563EB;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;transition:all 0.2s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:rgba(255,255,255,0.8);padding:12px 24px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,0.2);transition:all 0.2s;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{border-color:rgba(255,255,255,0.5);color:#fff}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px}
+.stat-divider{width:1px;background:rgba(255,255,255,0.1);align-self:stretch}
+section{padding:64px 1.5rem}
+.section-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2563EB;margin-bottom:10px}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(22px,3vw,34px);font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:14px;letter-spacing:-0.5px}
+.section-desc{font-size:15px;color:var(--muted);line-height:1.7}
+.about-section{background:#F8FAFC;padding:64px 1.5rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1100px;margin:0 auto}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.value-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;align-items:flex-start;gap:10px}
+.value-icon{width:32px;height:32px;border-radius:8px;background:var(--light);display:flex;align-items:center;justify-content:center;color:#2563EB;font-size:15px;flex-shrink:0}
+.value-name{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:2px}
+.value-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.services-section{background:#fff;padding:64px 1.5rem}
+.services-header{text-align:center;margin-bottom:48px}
+.services-header .section-desc{margin:0 auto;max-width:500px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1100px;margin:0 auto}
+.service-card{border:1px solid var(--border);border-radius:12px;padding:24px;cursor:pointer;transition:all 0.25s;background:#fff;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#2563EB;transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.service-card:hover{border-color:rgba(37,99,235,0.3);box-shadow:0 8px 30px rgba(37,99,235,0.08);transform:translateY(-3px)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon-wrap{width:44px;height:44px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px;color:#2563EB}
+.service-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.service-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.service-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:11px;font-weight:500;background:var(--light);color:#2563EB;padding:3px 9px;border-radius:100px}
+.industries-section{background:var(--navy);padding:64px 1.5rem}
+.industries-section .section-title{color:#fff}
+.industries-section .section-label{color:#60A5FA}
+.industries-section .section-desc{color:rgba(255,255,255,0.55)}
+.industries-header{text-align:center;margin-bottom:40px}
+.industries-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;max-width:1000px;margin:0 auto}
+.industry-chip{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:16px 12px;text-align:center;transition:all 0.2s}
+.industry-chip:hover{background:rgba(37,99,235,0.2);border-color:rgba(37,99,235,0.4)}
+.industry-icon{font-size:24px;margin-bottom:8px}
+.industry-name{font-size:11px;font-weight:500;color:rgba(255,255,255,0.75);line-height:1.3}
+.process-section{background:#F8FAFC;padding:64px 1.5rem}
+.process-header{text-align:center;margin-bottom:48px}
+.process-header .section-desc{margin:0 auto;max-width:500px}
+.process-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;max-width:1000px;margin:0 auto}
+.process-step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px;position:relative}
+.process-step:not(:last-child)::after{content:'';position:absolute;top:27px;left:calc(50% + 28px);width:calc(100% - 56px);height:1px;background:var(--border)}
+.step-num{width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid #2563EB;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:#2563EB;margin-bottom:14px;position:relative;z-index:1}
+.step-title{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.step-desc{font-size:11px;color:var(--muted);line-height:1.5}
+.why-section{background:#fff;padding:64px 1.5rem}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1100px;margin:0 auto}
+.why-visual{background:var(--navy);border-radius:16px;padding:32px;color:#fff}
+.why-visual-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:20px;color:#fff}
+.why-points{display:flex;flex-direction:column;gap:10px}
+.why-point{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,0.8)}
+.check-icon{width:20px;height:20px;border-radius:50%;background:rgba(37,99,235,0.3);border:1px solid rgba(37,99,235,0.5);display:flex;align-items:center;justify-content:center;color:#93C5FD;font-size:10px;flex-shrink:0}
+.tech-section{margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1)}
+.tech-title{font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.tech-pills{display:flex;flex-wrap:wrap;gap:6px}
+.tech-pill{font-size:11px;font-weight:500;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);padding:3px 10px;border-radius:100px}
+.why-right{display:flex;flex-direction:column;gap:0}
+.why-feature{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--border)}
+.why-feature:last-child{border-bottom:none}
+.why-feature-icon{width:38px;height:38px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:17px;color:#2563EB;flex-shrink:0}
+.why-feature-title{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.why-feature-desc{font-size:13px;color:var(--muted);line-height:1.5}
+.contact-section{background:var(--navy);padding:64px 1.5rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:900px;margin:0 auto;align-items:start}
+.contact-section .section-title{color:#fff}
+.contact-section .section-label{color:#60A5FA}
+.contact-section .section-desc{color:rgba(255,255,255,0.55);margin-bottom:28px}
+.contact-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px}
+.contact-item-icon{width:38px;height:38px;border-radius:10px;background:rgba(37,99,235,0.2);border:1px solid rgba(37,99,235,0.3);display:flex;align-items:center;justify-content:center;font-size:17px;color:#93C5FD;flex-shrink:0}
+.contact-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.4);margin-bottom:3px}
+.contact-value{font-size:13px;color:rgba(255,255,255,0.85);font-weight:500}
+.contact-form{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:28px}
+.form-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:20px}
+.form-row{margin-bottom:14px}
+.form-label{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,0.55);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px}
+.form-input{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:10px 12px;font-size:13px;color:#fff;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s}
+.form-input::placeholder{color:rgba(255,255,255,0.3)}
+.form-input:focus{border-color:rgba(37,99,235,0.6)}
+textarea.form-input{height:80px;resize:none}
+.form-submit{width:100%;background:#2563EB;color:#fff;border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;margin-top:4px;transition:background 0.2s}
+.form-submit:hover{background:#1d4ed8}
+footer{background:#060D1A;padding:24px 1.5rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.06);flex-wrap:wrap;gap:10px}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.3)}
+.footer-tagline{font-size:12px;color:rgba(255,255,255,0.3);font-style:italic}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .hero{padding:52px 1.25rem 48px}
+  .hero h1{font-size:clamp(26px,7vw,38px)}
+  .hero-desc{font-size:15px}
+  .hero-actions{flex-direction:column;gap:10px}
+  .btn-primary,.btn-outline{width:100%;justify-content:center}
+  .hero-stats{gap:20px}
+  .stat-divider{display:none}
+  .stat-num{font-size:20px}
+  section{padding:48px 1.25rem}
+  .about-section,.process-section{padding:48px 1.25rem}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .industries-section{padding:48px 1.25rem}
+  .industries-grid{grid-template-columns:repeat(2,1fr)}
+  .process-steps{grid-template-columns:1fr 1fr;gap:24px}
+  .process-step::after{display:none}
+  .why-grid{grid-template-columns:1fr;gap:32px}
+  .contact-section{padding:48px 1.25rem}
+  .contact-grid{grid-template-columns:1fr;gap:32px}
+  footer{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .hero h1{font-size:26px}
+  .values-grid{grid-template-columns:1fr}
+  .industries-grid{grid-template-columns:repeat(2,1fr)}
+  .process-steps{grid-template-columns:1fr}
+  .section-title{font-size:22px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">JAT</div>
+    <div><div class="logo-text">JAT Systems</div><div class="logo-sub">& Solutions</div></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a class="nav-cta" href="#contact">Get in Touch</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#industries" onclick="closeMenu()">Industries</a>
+  <a href="#process" onclick="closeMenu()">Process</a>
+  <a href="#contact" class="m-cta" onclick="closeMenu()">Get in Touch</a>
+</div>
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Chennai-Based IT Company</div>
+    <h1>Innovating Technology.<br><span>Empowering Businesses.</span></h1>
+    <p class="hero-desc">JAT Systems & Solutions delivers end-to-end IT services — from infrastructure and cloud to cybersecurity and custom software — so your business can grow with confidence.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#services">Explore Services</a>
+      <a class="btn-outline" href="#contact">Talk to Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Service Areas</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Industries Served</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">IT Support</span></div>
+    </div>
+  </div>
+</div>
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Smart technology, real results</h2>
+      <p class="section-desc">JAT Systems & Solutions is a modern Information Technology company committed to delivering comprehensive IT services, innovative business solutions, and reliable technology support to organizations of all sizes across Chennai and beyond.</p>
+      <p class="section-desc" style="margin-top:14px">We customize every solution to improve operational efficiency, strengthen cybersecurity, and accelerate digital transformation — so you can focus on what matters most: your business.</p>
+    </div>
+    <div>
+      <div class="values-grid">
+        <div class="value-card"><div class="value-icon">🛡️</div><div><div class="value-name">Integrity</div><div class="value-desc">Honest and transparent in everything we do</div></div></div>
+        <div class="value-card"><div class="value-icon">💡</div><div><div class="value-name">Innovation</div><div class="value-desc">Embracing new tech to solve real challenges</div></div></div>
+        <div class="value-card"><div class="value-icon">❤️</div><div><div class="value-name">Customer First</div><div class="value-desc">Your success is our priority, always</div></div></div>
+        <div class="value-card"><div class="value-icon">⭐</div><div><div class="value-name">Quality</div><div class="value-desc">Excellence delivered on every project</div></div></div>
+        <div class="value-card"><div class="value-icon">🤝</div><div><div class="value-name">Collaboration</div><div class="value-desc">Partnerships that create better outcomes</div></div></div>
+        <div class="value-card"><div class="value-icon">📈</div><div><div class="value-name">Growth</div><div class="value-desc">Continuous learning and innovation</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="services-section" id="services">
+  <div class="services-header">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Comprehensive IT Solutions</h2>
+    <p class="section-desc">From infrastructure to software, we cover the full technology stack your business needs.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon-wrap">🖥️</div><div class="service-name">IT Infrastructure</div><div class="service-desc">Server setup, network design, structured cabling, and data center solutions built to scale.</div><div class="service-tags"><span class="tag">Servers</span><span class="tag">Networking</span><span class="tag">Cabling</span><span class="tag">Storage</span></div></div>
+    <div class="service-card"><div class="service-icon-wrap">🎧</div><div class="service-name">Managed IT Services</div><div class="service-desc">24/7 support, remote help desk, onsite assistance, and preventive maintenance contracts.</div><div class="service-tags"><span class="tag">24/7 Support</span><span class="tag">AMC</span><span class="tag">Remote Help</span></div></div>
+    <div class="service-card"><div class="service-icon-wrap">☁️</div><div class="service-name">Cloud Solutions</div><div class="service-desc">Cloud migration, Microsoft 365, Google Workspace, cloud backup and virtual infrastructure.</div><div class="service-tags"><span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">M365</span><span class="tag">GCP</span></div></div>
+
+    <div class="service-card"><div class="service-icon-wrap">📹</div><div class="service-name">CCTV & Security</div><div class="service-desc">IP CCTV installation, access control, biometric attendance, and smart surveillance.</div><div class="service-tags"><span class="tag">CCTV</span><span class="tag">Access Control</span><span class="tag">Biometric</span></div></div>
+    <div class="service-card"><div class="service-icon-wrap">📡</div><div class="service-name">Networking Solutions</div><div class="service-desc">LAN/WAN setup, VPN, Cisco and MikroTik solutions, Wi-Fi design and optimization.</div><div class="service-tags"><span class="tag">LAN/WAN</span><span class="tag">VPN</span><span class="tag">Cisco</span><span class="tag">Wi-Fi</span></div></div>
+    <div class="service-card"><div class="service-icon-wrap">🖨️</div><div class="service-name">Hardware Solutions</div><div class="service-desc">Desktops, laptops, servers, printers, network equipment, UPS, and IT accessories.</div><div class="service-tags"><span class="tag">Desktops</span><span class="tag">Servers</span><span class="tag">UPS</span></div></div>
+  </div>
+</section>
+<section class="industries-section" id="industries">
+  <div class="industries-header">
+    <div class="section-label">Sectors We Serve</div>
+    <h2 class="section-title">Built for Every Industry</h2>
+    <p class="section-desc">Tailored technology solutions for diverse sectors across India.</p>
+  </div>
+  <div class="industries-grid">
+    <div class="industry-chip"><div class="industry-icon">🏢</div><div class="industry-name">Corporate Offices</div></div>
+    <div class="industry-chip"><div class="industry-icon">🏭</div><div class="industry-name">Manufacturing</div></div>
+    <div class="industry-chip"><div class="industry-icon">🏥</div><div class="industry-name">Healthcare</div></div>
+    <div class="industry-chip"><div class="industry-icon">🏫</div><div class="industry-name">Education</div></div>
+    <div class="industry-chip"><div class="industry-icon">🛍️</div><div class="industry-name">Retail</div></div>
+    <div class="industry-chip"><div class="industry-icon">🏨</div><div class="industry-name">Hospitality</div></div>
+    <div class="industry-chip"><div class="industry-icon">🚚</div><div class="industry-name">Logistics</div></div>
+    <div class="industry-chip"><div class="industry-icon">🏦</div><div class="industry-name">Banking & Finance</div></div>
+    <div class="industry-chip"><div class="industry-icon">🏛️</div><div class="industry-name">Government</div></div>
+    <div class="industry-chip"><div class="industry-icon">💼</div><div class="industry-name">SMEs</div></div>
+  </div>
+</section>
+<section class="process-section" id="process">
+  <div class="process-header">
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">A clear path from challenge to solution</h2>
+    <p class="section-desc">Every engagement follows a proven process with your business goals at the center.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step"><div class="step-num">1</div><div class="step-title">Consultation</div><div class="step-desc">We listen to understand your business needs</div></div>
+    <div class="process-step"><div class="step-num">2</div><div class="step-title">Assessment</div><div class="step-desc">Evaluate your IT and find opportunities</div></div>
+    <div class="process-step"><div class="step-num">3</div><div class="step-title">Design</div><div class="step-desc">Customize solutions for your objectives</div></div>
+    <div class="process-step"><div class="step-num">4</div><div class="step-title">Deploy</div><div class="step-desc">Implement with minimal disruption</div></div>
+    <div class="process-step"><div class="step-num">5</div><div class="step-title">Train</div><div class="step-desc">Guide your team through every system</div></div>
+    <div class="process-step"><div class="step-num">6</div><div class="step-title">Support</div><div class="step-desc">Ongoing monitoring and technical help</div></div>
+  </div>
+</section>
+<section class="why-section">
+  <div class="why-grid">
+    <div class="why-visual">
+      <div class="why-visual-title">Why choose JAT?</div>
+      <div class="why-points">
+        <div class="why-point"><div class="check-icon">✓</div>Experienced IT professionals</div>
+        <div class="why-point"><div class="check-icon">✓</div>Customized business solutions</div>
+        <div class="why-point"><div class="check-icon">✓</div>Cost-effective services</div>
+        <div class="why-point"><div class="check-icon">✓</div>Fast response time</div>
+        <div class="why-point"><div class="check-icon">✓</div>High security standards</div>
+        <div class="why-point"><div class="check-icon">✓</div>Scalable technology solutions</div>
+        <div class="why-point"><div class="check-icon">✓</div>End-to-end project management</div>
+        <div class="why-point"><div class="check-icon">✓</div>Long-term technology partnership</div>
+      </div>
+      <div class="tech-section">
+        <div class="tech-title">Technologies we work with</div>
+        <div class="tech-pills">
+          <span class="tech-pill">Azure</span><span class="tech-pill">AWS</span><span class="tech-pill">Google Cloud</span>
+          <span class="tech-pill">Cisco</span><span class="tech-pill">Fortinet</span><span class="tech-pill">React</span>
+          <span class="tech-pill">Python</span><span class="tech-pill">Node.js</span><span class="tech-pill">Linux</span><span class="tech-pill">VMware</span>
+        </div>
+      </div>
+    </div>
+    <div class="why-right">
+      <div class="section-label">What Sets Us Apart</div>
+      <h2 class="section-title">Your technology partner for a smarter future</h2>
+      <div class="why-feature"><div class="why-feature-icon">⚡</div><div><div class="why-feature-title">Fast, reliable support</div><div class="why-feature-desc">Round-the-clock monitoring and help desk so issues are resolved before they impact your business.</div></div></div>
+      <div class="why-feature"><div class="why-feature-icon">⚙️</div><div><div class="why-feature-title">Tailored to your business</div><div class="why-feature-desc">No cookie-cutter solutions. We assess your needs and design technology specifically for your goals.</div></div></div>
+      <div class="why-feature"><div class="why-feature-icon">🔐</div><div><div class="why-feature-title">Security first, always</div><div class="why-feature-desc">Every solution is built with security embedded — from the infrastructure layer up to the application.</div></div></div>
+      <div class="why-feature"><div class="why-feature-icon">📈</div><div><div class="why-feature-title">Grows with you</div><div class="why-feature-desc">Scalable architecture means your IT investments keep paying off as your organization expands.</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's build something great together</h2>
+      <p class="section-desc">Ready to transform your IT? Reach out and our team will get back to you within 24 hours.</p>
+      <div class="contact-item"><div class="contact-item-icon">📞</div><div><div class="contact-label">Phone</div><div class="contact-value">+91 78459 29445</div></div></div>
+      <div class="contact-item"><div class="contact-item-icon">✉️</div><div><div class="contact-label">Email</div><div class="contact-value">tharunrajashokraj@gmail.com</div></div></div>
+      <div class="contact-item"><div class="contact-item-icon">🌐</div><div><div class="contact-label">Website</div><div class="contact-value">www.jatsystems.com</div></div></div>
+      <div class="contact-item"><div class="contact-item-icon">📍</div><div><div class="contact-label">Address</div><div class="contact-value">No. 9/66, G1 Om Sai Apartment, Akash Nagar, Thandalam, Chennai – 600128</div></div></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-title">Send a message</div>
+      <div class="form-row"><label class="form-label">Your name</label><input class="form-input" type="text" placeholder="Your full name"/></div>
+      <div class="form-row"><label class="form-label">Email address</label><input class="form-input" type="email" placeholder="you@company.com"/></div>
+      <div class="form-row"><label class="form-label">Service interest</label><input class="form-input" type="text" placeholder="e.g. Cloud, CCTV, AMC..."/></div>
+      <div class="form-row"><label class="form-label">Message</label><textarea class="form-input" placeholder="Tell us about your IT requirements..."></textarea></div>
+      <button class="form-submit">Request a Quote →</button>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-copy">© 2026 JAT Systems & Solutions Pvt. Ltd. · Chennai, India</div>
+  <div class="footer-tagline">Smart Technology • Reliable Solutions • Trusted Partner</div>
+</footer>
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+</script>
+</body>
+</html>
